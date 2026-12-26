@@ -1,5 +1,13 @@
+
 pipeline {
     agent any
+
+    environment {
+        CI = 'true'
+        API_URL = 'https://conduit-api.bondaracademy.com/'
+        URL = 'https://conduit.bondaracademy.com/'
+        USER_NAME = 'saksham_0608'
+    }
 
     stages {
         stage('Checkout') {
@@ -22,7 +30,13 @@ pipeline {
 
         stage('Run Playwright Tests') {
             steps {
-                bat 'npm run ci'
+                withCredentials([usernamePassword(
+                    credentialsId: 'conduit-login',
+                    usernameVariable: 'EMAIL',
+                    passwordVariable: 'PASSWORD'
+                )]) {
+                    bat 'npm run ci'
+                }
             }
         }
     }
