@@ -1,11 +1,12 @@
 
+
 pipeline {
     agent any
 
     environment {
         CI = 'true'
         API_URL = 'https://conduit-api.bondaracademy.com/'
-        URL = 'https://conduit.bondaracademy.com/'
+        APP_URL = 'https://conduit.bondaracademy.com/'
         USER_NAME = 'saksham_0608'
     }
 
@@ -35,7 +36,7 @@ pipeline {
                     usernameVariable: 'EMAIL',
                     passwordVariable: 'PASSWORD'
                 )]) {
-                    bat 'npm run ci'
+                    bat 'set URL=%APP_URL% && npm run ci'
                 }
             }
         }
