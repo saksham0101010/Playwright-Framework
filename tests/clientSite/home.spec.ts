@@ -29,7 +29,7 @@ test.describe('Verify Home Page And Bondar Academy Website', () => {
                 await newPage.waitForLoadState();
 
                 expect(newPage.url()).toContain(
-                    'https://www.bondaracademy.com/'
+                    'https://bondaracademy.com/'
                 );
             });
         }

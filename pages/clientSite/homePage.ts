@@ -20,7 +20,7 @@ export class HomePage {
         this.yourFeedBtn = page.getByText('Your Feed');
         this.globalFeedBtn = page.getByText('Global Feed');
         this.bondarAcademyLink = page.getByRole('link', {
-            name: 'www.bondaracademy.com',
+            name: 'https://bondaracademy.com',
         });
         this.noArticlesMessage = page.getByText('No articles are here... yet.');
     }
